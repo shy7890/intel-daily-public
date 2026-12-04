@@ -11,6 +11,7 @@
   <img src="https://img.shields.io/badge/AI-可选增强-6f42c1" alt="Optional AI" />
   <img src="https://img.shields.io/badge/SQLite-local--first-003B57?logo=sqlite&logoColor=white" alt="SQLite" />
   <img src="https://img.shields.io/badge/license-MIT-2ea44f" alt="MIT License" />
+  <a href="https://github.com/shy7890/intel-daily-public/actions/workflows/ci.yml"><img src="https://github.com/shy7890/intel-daily-public/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
 </p>
 
 <p><i>少一点重复搬运，多一点可回溯的研究时间。</i></p>
@@ -49,6 +50,13 @@
 </p>
 
 截图展示了现有推送 Demo 的信息结构：每日标题、重点事项、行业与材料信息、来源、日期和原文链接。推送通过 webhook 发送到团队协作工具；真实部署时不会把 webhook 写入仓库。
+
+### 本地控制台
+
+![intel-daily 本地控制台 · 今日情报](docs/assets/demo-console-digest.png)
+
+控制台截图来自**真实运行的本地系统**，条目由 `scripts/seed_demo.py` 生成的全合成内容驱动
+（标题均带"合成演示"标注，链接指向 example.com），按板块分组并展示重要性分级与来源日期。
 
 ### 本地合成示例
 
@@ -108,7 +116,11 @@ uv sync
 
 # 创建本地环境配置
 cp .env.example .env
-# 编辑 .env，至少设置 INTEL_ADMIN_PASSWORD
+# 编辑 .env，至少设置 INTEL_DB_PATH、INTEL_ADMIN_USERNAME、INTEL_ADMIN_PASSWORD
+
+# 可选：向独立演示库填充全合成情报（幂等，不访问网络、不发送消息）
+INTEL_DB_PATH=data/demo.db INTEL_ADMIN_USERNAME=admin INTEL_ADMIN_PASSWORD=<12位以上随机密码> \
+  uv run python scripts/seed_demo.py
 
 # 启动本地控制台
 uv run python -m intel_daily.web
@@ -126,10 +138,11 @@ uv run python -m intel_daily.worker --once --preview
 
 ## 工程验证
 
-- Python：`266 passed`
-- 覆盖适配器、分类、证据门槛、去重、摘要、简报、通知、worker 和 Web 契约
-- 支持 Docker Compose 的单机部署路径
+- Python：`268 passed`（2026-12-05 本地复跑；CI 每次推送自动复跑，见上方徽章）
+- 覆盖适配器、分类、证据门槛、去重、摘要、简报、通知、worker 和 Web 契约；全部离线运行（本地 fixture 服务器与纯逻辑断言，不访问真实信息源）
+- 支持 Docker Compose 的单机部署路径；依赖安装由 uv.lock 哈希锁定
 - 预览和 dry-run 不会向真实 webhook 发送消息
+- 演示：`scripts/seed_demo.py` 可重复生成全合成情报，控制台截图即来自该数据驱动的真实界面
 
 ## 目录结构
 
@@ -145,6 +158,7 @@ src/intel_daily/
   worker.py       每日编排与命令行入口
   web.py          本地控制台
 tests/            离线行为和契约测试
+scripts/          合成演示数据种子（seed_demo.py）
 examples/         合成、隐私安全的输出示例
 docs/assets/      Demo 截图素材
 ```
