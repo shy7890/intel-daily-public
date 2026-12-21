@@ -10,7 +10,7 @@
   <img src="https://img.shields.io/badge/Python-3.12%2B-3776AB?logo=python&logoColor=white" alt="Python 3.12+" />
   <img src="https://img.shields.io/badge/AI-可选增强-6f42c1" alt="Optional AI" />
   <img src="https://img.shields.io/badge/SQLite-local--first-003B57?logo=sqlite&logoColor=white" alt="SQLite" />
-  <img src="https://img.shields.io/badge/license-MIT-2ea44f" alt="MIT License" />
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MITNC--1.0-red.svg" alt="License: MITNC-1.0" /></a>
   <a href="https://github.com/shy7890/intel-daily-public/actions/workflows/ci.yml"><img src="https://github.com/shy7890/intel-daily-public/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
 </p>
 
@@ -166,7 +166,7 @@ docs/assets/      Demo 截图素材
 ## 数据源与安全边界
 
 - 当前包含 7 个 worker 注册的数据源适配器：能源、公告、期货、汽车、乘用车、贸易等公开或授权信息路径。
-- 上游网页、接口、数据内容和商标不因本仓库使用 MIT 而获得再分发授权。
+- 上游网页、接口、数据内容和商标不因本仓库使用 MITNC-1.0 而获得再分发授权。
 - API key、管理员密码、webhook、Cookie 和部署配置必须通过环境变量或部署平台注入。
 - 使用者需要自行确认每个数据源的访问权限、频率限制、商业许可和使用条款。
 - 本仓库不包含内部日报、私有部署文档、真实团队消息或生产凭证。
@@ -194,4 +194,4 @@ docs/assets/      Demo 截图素材
 
 ## License
 
-原始代码采用 [MIT License](LICENSE)。上游数据、网站、商标、接口和第三方服务仍受其各自权利人约束。
+原始代码采用 [MIT + NO CLAUDE License (MITNC-1.0)](LICENSE)。该许可基于 MIT 条款，但不向 Anthropic, PBC 及其关联方授予任何权利。上游数据、网站、商标、接口和第三方服务仍受其各自权利人约束；第三方依赖继续沿用其各自原有许可。

@@ -3,6 +3,8 @@ name = "intel-daily"
 version = "0.2.2"
 description = "新能源每日情报薄控制层"
 readme = "README.md"
+license = "LicenseRef-MITNC-1.0"
+license-files = ["LICENSE"]
 requires-python = ">=3.12"
 dependencies = [
     "fastapi>=0.115,<1",
